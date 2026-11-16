@@ -161,7 +161,7 @@ We need to bring the genetic and phenotypic data together into one gData object 
 size_2025_06_09_pheno <- size_2025_06_09 %>% 
   select(genotype = Unique.ID, height.cm, overhd.diam, overhd.perp, herbv.scale, leaf.number) %>%
   mutate(l2.height.cm = log2(height.cm))
-
+#key thing above is that the first column needs to be genotype and it needs to have the unique ID
 # confirm order
 all(size_2025_06_09_pheno$genotype == rownames(geno$markers))
 
@@ -172,7 +172,7 @@ covar <- PC_size %>%
   select(Unique.ID, bed, PC1:PC10) %>%
   as.data.frame() %>%
   column_to_rownames("Unique.ID")
-
+#note that we are adding rownames here - has to be unique ID
 all(rownames(covar)== rownames(geno$markers))
 
 
@@ -215,6 +215,7 @@ system.time(gwas.noCorrection <- runSingleTraitGwas(gData = geno_pheno,
 We can get a quick summary with:
 ```{r}
 summary(gwas.noCorrection)
+#Genomic control inflation-factor should be close to 1, and see how terrible qqplot is
 ```
 
 
@@ -229,7 +230,7 @@ plot(gwas.noCorrection, plotType = "manhattan")
 In the Manhattan plot, each dot is a SNP.  SNPs in red are above the significance threshold. If you see a lot of red, then that means that many, many SNPs were significant.
 
 ### PCA as population correction
-
+ 
 Let's see if things improve if we correct for population structure.  One methods is to include the PCs as co-variates in the analysis.  You can this with:
 
 ```{r}

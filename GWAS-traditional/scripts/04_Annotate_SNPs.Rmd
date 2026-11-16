@@ -18,6 +18,7 @@ library(here)
 ```{r}
 annotation <- read_csv("/analyzed_data/GWAS_workshop/data/S_tort_YO1_2-1_Hap1_annotated.csv.gz")
 head(annotation)
+#blasted against arabidopsis
 ```
 
 Convert annotations to genomic ranges.
